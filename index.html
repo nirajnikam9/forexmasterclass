@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forex Masterclass with Niraj Nikam — ₹99 Only (Limited Offer)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0a0e1a;
+      --navy2: #0f1629;
+      --gold: #f5c842;
+      --gold2: #e8a800;
+      --green: #00c853;
+      --green2: #00e676;
+      --white: #ffffff;
+      --gray: #a0aec0;
+      --card-bg: #141b2d;
+      --border: rgba(245,200,66,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,14,26,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.2rem; font-weight: 800;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: 0.85rem;
+      padding: 8px 20px; border-radius: 50px;
+      text-decoration: none; transition: transform 0.2s;
+    }
+    .nav-cta:hover { transform: scale(1.05); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top left, #1a2744 0%, var(--navy) 60%),
+                  linear-gradient(135deg, #0a0e1a 0%, #0d1530 100%);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f5c842' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(245,200,66,0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem; font-weight: 600;
+      padding: 6px 18px; border-radius: 50px;
+      margin-bottom: 24px; letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 900; line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown {
+      display: flex; justify-content: center; gap: 16px;
+      margin-bottom: 40px;
+    }
+    .count-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 24px; text-align: center; min-width: 80px;
+    }
+    .count-box .num {
+      display: block; font-size: 2rem; font-weight: 800; color: var(--gold);
+    }
+    .count-box .lbl {
+      font-size: 0.7rem; color: var(--gray); text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); font-weight: 800; font-size: 1.1rem;
+      padding: 16px 48px; border-radius: 50px; border: none;
+      cursor: pointer; text-decoration: none; display: inline-block;
+      box-shadow: 0 8px 30px rgba(245,200,66,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(245,200,66,0.5);
+    }
+    .btn-green {
+      background: linear-gradient(135deg, var(--green), #00b248);
+      color: var(--white); font-weight: 800; font-size: 1.1rem;
+      padding: 16px 48px; border-radius: 50px; border: none;
+      cursor: pointer; width: 100%;
+      box-shadow: 0 8px 30px rgba(0,200,83,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,200,83,0.5);
+    }
+    .hero-note {
+      margin-top: 16px; font-size: 0.85rem; color: var(--gray);
+    }
+    .hero-note span { color: var(--green); font-weight: 600; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      text-align: center; font-size: 0.8rem;
+      color: var(--gold); text-transform: uppercase;
+      letter-spacing: 2px; font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center; font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; margin-bottom: 12px;
+    }
+    .section-sub {
+      text-align: center; color: var(--gray);
+      font-size: 1rem; margin-bottom: 56px; max-width: 600px;
+      margin-left: auto; margin-right: auto;
+    }
+
+    /* ── WHO IS THIS FOR ── */
+    .audience { background: var(--navy2); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 32px 24px;
+      text-align: center; transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .card-icon { font-size: 3rem; margin-bottom: 16px; }
+    .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.9rem; color: var(--gray); }
+
+    /* ── WHAT YOU LEARN ── */
+    .learn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .learn-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+      transition: border-color 0.3s;
+    }
+    .learn-item:hover { border-color: var(--green); }
+    .check-icon {
+      width: 36px; height: 36px; min-width: 36px;
+      background: rgba(0,200,83,0.15);
+      border: 1px solid var(--green);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      color: var(--green); font-size: 1.1rem; font-weight: 700;
+    }
+    .learn-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .learn-item p { font-size: 0.85rem; color: var(--gray); }
+
+    /* ── HOST ── */
+    .host-section { background: var(--navy2); }
+    .host-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px;
+      display: flex; align-items: center; gap: 48px;
+      max-width: 800px; margin: 0 auto;
+    }
+    .host-avatar {
+      width: 160px; height: 160px; min-width: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; font-weight: 900; color: var(--navy);
+    }
+    .host-info h3 { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .host-title {
+      color: var(--gold); font-size: 0.9rem;
+      font-weight: 600; margin-bottom: 16px;
+    }
+    .host-info p { color: var(--gray); line-height: 1.7; }
+    .host-stats {
+      display: flex; gap: 32px; margin-top: 24px;
+    }
+    .stat { text-align: center; }
+    .stat .n { font-size: 1.5rem; font-weight: 800; color: var(--gold); }
+    .stat .l { font-size: 0.75rem; color: var(--gray); }
+
+    /* ── REGISTRATION FORM ── */
+    .form-section {
+      background: radial-gradient(ellipse at center, #1a2744 0%, var(--navy) 70%);
+    }
+    .form-wrapper {
+      max-width: 580px; margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px; padding: 48px;
+    }
+    .form-header {
+      text-align: center; margin-bottom: 32px;
+    }
+    .price-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: var(--navy); font-size: 2rem; font-weight: 900;
+      padding: 12px 32px; border-radius: 50px;
+      margin-bottom: 12px;
+    }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--gray); }
+    input, select {
+      width: 100%; padding: 14px 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; color: var(--white);
+      font-family: 'Poppins', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none; border-color: var(--gold);
+    }
+    select option { background: var(--navy2); color: var(--white); }
+    .secure-note {
+      text-align: center; font-size: 0.8rem;
+      color: var(--gray); margin-top: 16px;
+    }
+    .secure-note span { color: var(--green); }
+
+    /* ── SUCCESS MESSAGE ── */
+    .success-msg {
+      display: none;
+      background: rgba(0,200,83,0.1);
+      border: 1px solid var(--green);
+      border-radius: 14px; padding: 24px;
+      text-align: center; margin-top: 20px;
+    }
+    .success-msg h3 { color: var(--green); font-size: 1.3rem; margin-bottom: 8px; }
+    .success-msg p { color: var(--gray); font-size: 0.9rem; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section { background: var(--navy2); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      transition: border-color 0.3s;
+    }
+    .testi-card:hover { border-color: var(--gold); }
+    .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; }
+    .testi-text { font-size: 0.9rem; color: var(--gray); line-height: 1.7; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: var(--navy);
+    }
+    .testi-name { font-weight: 700; font-size: 0.9rem; }
+    .testi-role { font-size: 0.75rem; color: var(--gray); }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 700px; margin: 0 auto; }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 12px; margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 20px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-weight: 600; font-size: 0.95rem;
+      background: var(--card-bg);
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: rgba(245,200,66,0.05); }
+    .faq-q .arrow { transition: transform 0.3s; color: var(--gold); font-size: 1.2rem; }
+    .faq-q.open .arrow { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+      font-size: 0.9rem; color: var(--gray); line-height: 1.7;
+      background: var(--card-bg); padding: 0 24px;
+    }
+    .faq-a.open { max-height: 200px; padding: 0 24px 20px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #060810;
+      border-top: 1px solid var(--border);
+      padding: 40px 24px; text-align: center;
+    }
+    .footer-logo {
+      font-size: 1.4rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .footer-links { margin-bottom: 20px; }
+    .footer-links a {
+      color: var(--gray); text-decoration: none;
+      font-size: 0.85rem; margin: 0 12px;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 0.8rem; color: rgba(160,174,192,0.5); }
+
+    /* ── STICKY BAR ── */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+      background: var(--navy2);
+      border-top: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px;
+    }
+    .sticky-bar p { font-size: 0.9rem; font-weight: 600; }
+    .sticky-bar span { color: var(--gold); }
+    .sticky-bar a {
+      background: var(--gold); color: var(--navy);
+      font-weight: 800; font-size: 0.9rem;
+      padding: 10px 28px; border-radius: 50px;
+      text-decoration: none; white-space: nowrap;
+      transition: transform 0.2s;
+    }
+    .sticky-bar a:hover { transform: scale(1.05); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .host-card { flex-direction: column; text-align: center; padding: 32px 24px; }
+      .host-stats { justify-content: center; }
+      .form-wrapper { padding: 32px 20px; }
+      .countdown { gap: 8px; }
+      .count-box { padding: 12px 16px; min-width: 60px; }
+      .sticky-bar p { font-size: 0.8rem; }
+    }
+
+    /* ── WEBINAR DATE/TIME STRIP ── */
+    .webinar-datetime {
+      display: inline-block;
+      background: rgba(245,200,66,0.1);
+      border: 1px solid rgba(245,200,66,0.4);
+      color: var(--white); font-size: 1rem;
+      padding: 12px 28px; border-radius: 50px;
+      margin-bottom: 32px; letter-spacing: 0.5px;
+    }
+
+    /* ── HOST PHOTO ── */
+    .host-avatar-wrap {
+      width: 160px; height: 160px; min-width: 160px;
+      border-radius: 50%; position: relative;
+    }
+    .host-photo {
+      width: 160px; height: 160px; min-width: 160px;
+      border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--gold);
+    }
+    .host-avatar {
+      width: 160px; height: 160px; min-width: 160px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 900; color: var(--navy);
+    }
+
+    /* ── EVENT INFO BOX ── */
+    .event-info-box {
+      background: rgba(245,200,66,0.08);
+      border: 1px solid rgba(245,200,66,0.3);
+      border-radius: 10px; padding: 10px 20px;
+      font-size: 0.9rem; margin: 12px 0 8px;
+      color: var(--white);
+    }
+    .seats-box {
+      background: rgba(255,80,80,0.1);
+      border: 1px solid rgba(255,80,80,0.4);
+      border-radius: 10px; padding: 8px 20px;
+      font-size: 0.85rem; color: #ff6b6b;
+      font-weight: 600; margin-bottom: 8px;
+    }
+
+    /* ── TESTI GRID 3-col ── */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* ── HERO OFFER STRIP ── */
+    .hero-offer-strip {
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px; flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .original-price {
+      background: rgba(255,80,80,0.15);
+      border: 1px solid rgba(255,80,80,0.4);
+      color: #ff6b6b; font-size: 0.95rem;
+      padding: 8px 18px; border-radius: 50px;
+    }
+    .offer-price {
+      background: rgba(0,200,83,0.15);
+      border: 1px solid var(--green);
+      color: var(--green); font-size: 1rem;
+      padding: 8px 20px; border-radius: 50px;
+    }
+
+    /* ── PRICE CROSSED ── */
+    .price-crossed {
+      font-size: 1.2rem; color: #ff6b6b;
+      text-decoration: line-through; margin-bottom: 4px;
+    }
+
+    /* ── BONUS SECTION ── */
+    .bonus-section {
+      margin-top: 56px;
+      background: linear-gradient(135deg, rgba(0,200,83,0.08), rgba(245,200,66,0.08));
+      border: 1px solid rgba(0,200,83,0.3);
+      border-radius: 20px; padding: 36px;
+    }
+    .bonus-title {
+      font-size: 1.4rem; font-weight: 800;
+      text-align: center; margin-bottom: 28px;
+      color: var(--white);
+    }
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .bonus-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,200,83,0.3);
+      border-radius: 14px; padding: 24px;
+      display: flex; align-items: flex-start; gap: 16px;
+    }
+    .bonus-icon { font-size: 2.4rem; min-width: 40px; }
+    .bonus-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .bonus-card p { font-size: 0.85rem; color: var(--gray); }
+    .worth-badge {
+      background: var(--gold); color: var(--navy);
+      font-size: 0.7rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 50px;
+      margin-left: 6px; vertical-align: middle;
+    }  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📈 ForexMaster</div>
+  <a href="#register" class="nav-cta">Enroll ₹99</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container fade-in">
+    <div class="hero-badge">🔥 Live Masterclass — Limited Seats</div>
+    <h1>Start Your Forex Journey<br/>for Just <span>₹99</span></h1>
+    <p>2-Hour Live Masterclass that teaches you everything you need to start trading Forex — simplified, practical, and profitable. Includes <strong style="color:var(--green)">Session Recording + Free eBook (worth ₹599)</strong>!</p>
+    <div class="hero-offer-strip">
+      <span class="original-price">Original Price: <s>₹999</s></span>
+      <span class="offer-price">🔥 Limited Time Offer: <strong>₹99 only!</strong></span>
+    </div>
+    <div class="webinar-datetime">
+      📅 <strong>Saturday, 25th April 2026</strong> &nbsp;|&nbsp; ⏰ <strong>11:00 AM IST</strong> &nbsp;|&nbsp; ⏱ <strong>2 Hours</strong>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="countdown">
+      <div class="count-box"><span class="num" id="cd-h">00</span><span class="lbl">Hours</span></div>
+      <div class="count-box"><span class="num" id="cd-m">00</span><span class="lbl">Minutes</span></div>
+      <div class="count-box"><span class="num" id="cd-s">00</span><span class="lbl">Seconds</span></div>
+    </div>
+
+    <a href="#register" class="btn-primary">Enroll Now at ₹99 →</a>
+    <p class="hero-note">⚡ Only <span id="seatsLeft">47 seats remaining</span> · Secure payment via Razorpay</p>
+  </div>
+</section>
+
+<!-- WHO IS THIS FOR -->
+<section class="audience">
+  <div class="container">
+    <p class="section-label fade-in">Who is this for</p>
+    <h2 class="section-title fade-in">This Masterclass is For <span style="color:var(--gold)">You</span></h2>
+    <p class="section-sub fade-in">No prior experience needed. If you want to earn extra income, this is your starting point.</p>
+    <div class="cards-grid">
+      <div class="card fade-in">
+        <div class="card-icon">💼</div>
+        <h3>Working Professionals</h3>
+        <p>Trade after office hours and build a second income stream without quitting your job.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🎓</div>
+        <h3>Students</h3>
+        <p>Learn trading early and gain a skill that pays dividends throughout your career.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">🏠</div>
+        <h3>Housewives</h3>
+        <p>Trade from the comfort of your home and become financially independent.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon">💰</div>
+        <h3>Anyone Wanting Extra Income</h3>
+        <p>Forex is one of the world's largest markets. Your opportunity starts here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU LEARN -->
+<section>
+  <div class="container">
+    <p class="section-label fade-in">Curriculum</p>
+    <h2 class="section-title fade-in">What You'll <span style="color:var(--green)">Learn</span></h2>
+    <p class="section-sub fade-in">Practical, actionable knowledge packed into 2 focused hours.</p>
+    <div class="learn-grid">
+      <div class="learn-item fade-in">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Forex Trading Fundamentals</h4>
+          <p>Understand currency pairs, pips, leverage, margin — all the building blocks explained simply.</p>
+        </div>
+      </div>
+      <div class="learn-item fade-in">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>How to Crack a Funded Account</h4>
+          <p>Step-by-step strategy to pass prop firm challenges and trade with their capital.</p>
+        </div>
+      </div>
+      <div class="learn-item fade-in">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Genuine vs Fake Funded Accounts</h4>
+          <p>Protect yourself from scams. Learn exactly how to verify if a prop firm is legitimate.</p>
+        </div>
+      </div>
+      <div class="learn-item fade-in">
+        <div class="check-icon">✓</div>
+        <div>
+          <h4>Simple Trading Strategies</h4>
+          <p>Beginner-friendly strategies you can apply from Day 1 to generate consistent results.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- BONUSES -->
+    <div class="bonus-section fade-in">
+      <h3 class="bonus-title">🎁 What You Get After the Masterclass</h3>
+      <div class="bonus-grid">
+        <div class="bonus-card">
+          <div class="bonus-icon">🎥</div>
+          <div>
+            <h4>Full Session Recording</h4>
+            <p>Rewatch the entire 2-hour session anytime, forever — at no extra cost.</p>
+          </div>
+        </div>
+        <div class="bonus-card">
+          <div class="bonus-icon">📗</div>
+          <div>
+            <h4>Free Forex eBook <span class="worth-badge">Worth ₹599</span></h4>
+            <p>Comprehensive Forex trading guide — yours FREE with registration!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOST -->
+<section class="host-section">
+  <div class="container">
+    <p class="section-label fade-in">Your Mentor</p>
+    <h2 class="section-title fade-in">Meet <span style="color:var(--gold)">Niraj Nikam</span></h2>
+    <div class="host-card fade-in">
+      <div class="host-avatar-wrap">
+        <img src="niraj.jpg" alt="Niraj Nikam" class="host-photo" onerror="this.style.display='none';document.getElementById('host-initials').style.display='flex'"/>
+      </div>
+      <div class="host-info">
+        <h3>Niraj Nikam</h3>
+        <p class="host-title">Forex Trader & Educator</p>
+        <p>Niraj is a passionate Forex trader who has spent years simplifying complex trading concepts for everyday people. His mission is to make financial freedom accessible to everyone — regardless of background or experience level. He has helped hundreds of students take their first steps in the Forex market with confidence.</p>
+        <div class="host-stats">
+          <div class="stat"><div class="n">500+</div><div class="l">Students</div></div>
+          <div class="stat"><div class="n">3+</div><div class="l">Years Trading</div></div>
+          <div class="stat"><div class="n">95%</div><div class="l">Satisfaction</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION FORM -->
+<section class="form-section" id="register">
+  <div class="container">
+    <p class="section-label fade-in">Limited Seats</p>
+    <h2 class="section-title fade-in">Register & Secure Your Spot</h2>
+    <p class="section-sub fade-in">Fill in your details below and pay just ₹99 to confirm your seat.</p>
+
+    <div class="form-wrapper fade-in">
+      <div class="form-header">
+        <div class="price-crossed">₹999</div>
+        <div class="price-badge">Only ₹99 <span style="font-size:0.8rem;font-weight:500">Limited Offer!</span></div>
+        <p style="color:var(--green); font-size:0.85rem; margin-top:6px;">🎁 Includes Recording + Free eBook worth ₹599</p>
+        <div class="event-info-box">
+          📅 <strong>25th April 2026</strong> &nbsp;|&nbsp; ⏰ <strong>11:00 AM IST</strong>
+        </div>
+        <div class="seats-box">
+          🔴 <span id="formSeats">47</span> seats left — filling fast!
+        </div>
+      </div>
+
+      <form id="registrationForm">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="mobile" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>Occupation *</label>
+          <select id="occupation" required>
+            <option value="" disabled selected>Select your occupation</option>
+            <option>Student</option>
+            <option>Working Professional</option>
+            <option>Housewife</option>
+            <option>Business Owner</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-green">Register & Pay ₹99 →</button>
+        <p class="secure-note">🔒 <span>100% Secure</span> payment powered by Razorpay</p>
+      </form>
+
+      <div class="success-msg" id="successMsg">
+        <h3>🎉 You're Registered!</h3>
+        <p>A confirmation email has been sent to your inbox. Check your email for the webinar joining link.</p>
+        <p style="margin-top:10px;">📗 Your <strong>Free eBook (worth ₹599)</strong> will be sent after the masterclass along with the session recording!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <p class="section-label fade-in">Social Proof</p>
+    <h2 class="section-title fade-in">What Our Students <span style="color:var(--gold)">Say</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I was completely new to Forex. Niraj Nikam explained everything so clearly that I placed my first trade within a week of the session. His teaching style is simple and very practical. Totally worth every rupee!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">P</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">Software Engineer, Mumbai</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"The funded account section was a complete eye-opener! Niraj showed us exactly how to identify genuine prop firms vs scams. Saved me from losing thousands. Best ₹19 I've ever spent!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Rahul Verma</div><div class="testi-role">MBA Student, Delhi</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"As a housewife with zero finance background, I was very nervous. But Niraj made everything so simple and relatable! I've now started paper trading and feeling so confident. Thank you Niraj sir!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Anjali Patel</div><div class="testi-role">Housewife, Ahmedabad</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I attended Niraj's session after work and it completely changed my perspective on Forex. The strategies he shared are beginner-friendly yet powerful. Already seeing results in my demo account!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">S</div>
+          <div><div class="testi-name">Suresh Kulkarni</div><div class="testi-role">Bank Employee, Pune</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Never thought Forex could be this simple! Niraj Nikam breaks down complex concepts into easy steps. The 2 hours felt like 20 minutes. Already referred 5 friends to join the next batch!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">M</div>
+          <div><div class="testi-name">Meera Joshi</div><div class="testi-role">College Student, Nagpur</div></div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"I have attended many trading webinars but none as clear and actionable as Niraj's. He genuinely cares about students' success. The funded account tips alone are worth ₹1000, not just ₹19!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar">V</div>
+          <div><div class="testi-name">Vijay Deshmukh</div><div class="testi-role">Business Owner, Nashik</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <p class="section-label fade-in">Questions</p>
+    <h2 class="section-title fade-in">Frequently Asked <span style="color:var(--green)">Questions</span></h2>
+    <div class="faq-list fade-in">
+      <div class="faq-item">
+        <div class="faq-q">Is this suitable for complete beginners? <span class="arrow">+</span></div>
+        <div class="faq-a">Absolutely! This masterclass is designed specifically for beginners. No prior trading or finance knowledge is required. Niraj starts from scratch and builds your understanding step by step.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What do I need to attend? <span class="arrow">+</span></div>
+        <div class="faq-a">Just a smartphone or laptop with a stable internet connection. No special software needed. The joining link will be sent to your email after registration.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Will I get a recording of the session? <span class="arrow">+</span></div>
+        <div class="faq-a">Yes! All registered participants will receive the full session recording within 24 hours after the live event. You can rewatch it anytime at no extra cost.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What is the free eBook about? <span class="arrow">+</span></div>
+        <div class="faq-a">You'll receive a comprehensive Forex Trading Guide eBook (worth ₹599) for FREE after the masterclass. It covers trading strategies, risk management, funded account tips, and much more!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Why is it only ₹99? <span class="arrow">+</span></div>
+        <div class="faq-a">The original price is ₹999, but as a limited-time launch offer we've reduced it to just ₹99 to make quality Forex education accessible to everyone. This price won't last long!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a refund policy? <span class="arrow">+</span></div>
+        <div class="faq-a">Given the minimal price of ₹19, all sales are final. However, if you face any technical issues preventing you from attending, please contact us and we'll make sure you get access to the recording.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">📈 ForexMaster with Niraj Nikam</div>
+  <div class="footer-links">
+    <a href="mailto:nirajdevidasnikam@gmail.com">📧 nirajdevidasnikam@gmail.com</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Refund Policy</a>
+    <a href="#">Privacy Policy</a>
+  </div>
+  <p class="footer-copy">© 2026 ForexMaster by Niraj Nikam. All rights reserved.</p>
+</footer>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-bar">
+  <p>🔥 Only <span id="stickySeats">47 seats left</span> · 📅 25th Apr 2026 · ⏰ 11 AM IST · <s style="opacity:0.6">₹999</s> → <strong style="color:var(--gold)">₹99</strong></p>
+  <a href="#register">Enroll Now · ₹99</a>
+</div>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+  // ── EMAILJS INIT ──
+  // Steps to set up EmailJS (free):
+  // 1. Go to https://www.emailjs.com and sign up with nirajnikam9@gmail.com
+  // 2. Add Gmail service → connect nirajnikam9@gmail.com
+  // 3. Create TWO email templates (see below for details)
+  // 4. Replace the 3 placeholders below with your actual IDs
+  emailjs.init('YOUR_EMAILJS_PUBLIC_KEY');         // From EmailJS → Account → Public Key
+  const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';  // From EmailJS → Email Services
+  const TEMPLATE_CONFIRM_ID = 'YOUR_CONFIRM_TEMPLATE_ID'; // Template for student confirmation
+  const TEMPLATE_NOTIFY_ID  = 'YOUR_NOTIFY_TEMPLATE_ID';  // Template for your own notification
+
+  // ── COUNTDOWN TIMER ──
+  const webinarDate = new Date('2026-04-25T11:00:00+05:30');
+  function updateCountdown() {
+    const now = new Date();
+    const diff = webinarDate - now;
+    if (diff <= 0) {
+      document.getElementById('cd-h').textContent = '00';
+      document.getElementById('cd-m').textContent = '00';
+      document.getElementById('cd-s').textContent = '00';
+      return;
+    }
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // ── FADE IN ON SCROLL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ── FAQ ACCORDION ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ans = btn.nextElementSibling;
+      const isOpen = ans.classList.contains('open');
+      document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-q').forEach(b => b.classList.remove('open'));
+      if (!isOpen) { ans.classList.add('open'); btn.classList.add('open'); }
+    });
+  });
+
+  // ── GOOGLE APPS SCRIPT URL ──
+  const APPS_SCRIPT_URL = 'PASTE_YOUR_SCRIPT_URL_HERE';
+
+  // ── SAVE TO GOOGLE SHEET ──
+  async function saveToGoogleSheet(data) {
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST', mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    } catch (err) { console.error('Sheet save failed:', err); }
+  }
+
+  // ── SEND CONFIRMATION EMAIL TO STUDENT ──
+  // EmailJS Template "confirm" should have these variables:
+  // {{to_name}}, {{to_email}}, {{webinar_date}}, {{webinar_time}}
+  async function sendConfirmationEmail(name, email) {
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_CONFIRM_ID, {
+        to_name:      name,
+        to_email:     email,
+        webinar_date: 'Saturday, 25th April 2026',
+        webinar_time: '11:00 AM IST',
+        payment_link: 'https://rzp.io/rzp/ly7CUWJ',
+        reply_to:     'nirajnikam9@gmail.com'
+      });
+    } catch (err) { console.error('Confirmation email failed:', err); }
+  }
+
+  // ── SEND NOTIFICATION EMAIL TO NIRAJ ──
+  // EmailJS Template "notify" should have these variables:
+  // {{student_name}}, {{student_email}}, {{student_mobile}}, {{student_occupation}}, {{registered_at}}
+  async function sendNotificationEmail(data) {
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, TEMPLATE_NOTIFY_ID, {
+        to_email:          'nirajnikam9@gmail.com',
+        student_name:      data.fullName,
+        student_email:     data.email,
+        student_mobile:    data.mobile,
+        student_occupation: data.occupation,
+        registered_at:     data.registeredAt
+      });
+    } catch (err) { console.error('Notification email failed:', err); }
+  }
+
+  // ── FORM SUBMIT HANDLER ──
+  document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const name       = document.getElementById('fullName').value.trim();
+    const email      = document.getElementById('email').value.trim();
+    const mobile     = document.getElementById('mobile').value.trim();
+    const occupation = document.getElementById('occupation').value;
+
+    if (!name || !email || !mobile || !occupation) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    const btn = this.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Processing... ⏳';
+
+    const registrationData = {
+      fullName: name, email, mobile, occupation,
+      registeredAt: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+    };
+
+    // Run all 3 tasks in parallel
+    await Promise.all([
+      saveToGoogleSheet(registrationData),
+      sendConfirmationEmail(name, email),
+      sendNotificationEmail(registrationData)
+    ]);
+
+    // Open Razorpay payment link
+    window.open('https://rzp.io/rzp/ly7CUWJ', '_blank');
+
+    // Show success
+    document.getElementById('registrationForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+
+    // Update seat counters
+    ['seatsLeft', 'formSeats', 'stickySeats'].forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const num = parseInt(el.textContent) - 1;
+      if (id === 'seatsLeft') el.textContent = num + ' seats remaining';
+      else if (id === 'stickySeats') el.textContent = num + ' seats left';
+      else el.textContent = num;
+    });
+  });
+</script>
+</body>
+</html>
